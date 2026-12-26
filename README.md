@@ -15,7 +15,24 @@ Cette page ne contient que les applications à installer (pas le code source). L
 | Linux · Fedora x86_64 | [heynonim-linux.rpm](https://github.com/demoniak-network/HeyNonim-releases/releases/latest/download/heynonim-linux.rpm) |
 | Linux · Debian, Ubuntu, Mint | [heynonim-linux.deb](https://github.com/demoniak-network/HeyNonim-releases/releases/latest/download/heynonim-linux.deb) |
 
-Sous Fedora, ouvrez un terminal dans le dossier du téléchargement et lancez `sudo dnf install ./heynonim-linux.rpm`. Ouvrez HeyNonim depuis le menu des applications. Les mises à jour sont vérifiées au lancement et appliquées à la prochaine ouverture.
+### Fedora
+
+Téléchargez le RPM et la [clé publique HeyNonim](RPM-GPG-KEY-HeyNonim) dans le même dossier. Vérifiez l’empreinte de la clé avec `gpg --show-keys --fingerprint RPM-GPG-KEY-HeyNonim`.
+
+```
+3CB1 5B6D 0F56 3538 0B35  2287 ECB8 2DE4 E995 24FC
+```
+
+Vérifiez la signature avec un trousseau temporaire, puis installez le paquet.
+
+```bash
+db=$(mktemp -d) &&
+rpmkeys --dbpath "$db" --import RPM-GPG-KEY-HeyNonim &&
+rpmkeys --dbpath "$db" --define '_pkgverify_level all' --checksig heynonim-linux.rpm &&
+sudo dnf install ./heynonim-linux.rpm
+```
+
+Si vous avez installé le premier RPM 2.4.0 non signé, utilisez `sudo dnf reinstall ./heynonim-linux.rpm` après vérification. Quittez complètement HeyNonim et rouvrez-le pour charger la police couleur. Le lanceur vérifie automatiquement la signature des mises à jour.
 
 Aussi sur l'App Store (iPhone, Mac), sur Google Play et dans le navigateur : https://chat.heynonim.com
 
